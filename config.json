@@ -1,0 +1,44 @@
+{
+  "model": "openai/gpt-6-luna",
+  "lookback_days": 7,
+  "min_source_chars": 1200,
+  "chunk_chars": 24000,
+  "max_chunks": 8,
+  "sources": [
+    {
+      "name": "Tim Ferriss Blog - Transcripts",
+      "feed_url": "https://tim.blog/feed/",
+      "enabled": false,
+      "title_any": [
+        "transcript"
+      ]
+    },
+    {
+      "name": "My second interview show (example - replace URL)",
+      "feed_url": "https://example.com/your-show/rss",
+      "enabled": false,
+      "title_any": []
+    }
+  ],
+  "topic_first_enabled": true,
+  "max_topics_per_episode": 1,
+  "topic_min_score": 3.6,
+  "topic_min_anchors": 1,
+  "min_article_chinese_chars": 900,
+  "max_items_per_run": 1,
+  "max_direct_chars": 400000,
+  "full_single_pass_max_chars": 80000,
+  "full_dialogue_part_chars": 55000,
+  "image_generation": {
+    "provider": "gemini",
+    "plan_model": "gemini-3-flash-preview",
+    "model": "gemini-3.1-flash-image-preview",
+    "image_size": "1K",
+    "cover_aspect_ratio": "21:9",
+    "inline_aspect_ratio": "16:9",
+    "max_inline_images": 3,
+    "style_preset": "editorial_finance",
+    "cover_style_preset": "interview_quote_card",
+    "cover_reference_image": "style_references/cover_interview_reference.png"
+  }
+}

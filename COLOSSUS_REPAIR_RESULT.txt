@@ -1,0 +1,34 @@
+Colossus 全文采集修复验收
+日期：2026-11-24
+
+结论：第一个来源 Invest Like the Best／Colossus 的官网全文采集已恢复，并通过正常采集入口入库验证。
+
+根因：
+1．官网完整转录稿需要登录，未登录只返回开头预览。
+2．原采集器没有接入本机浏览器的登录状态，配置指向的 Cookie 文件不存在。
+3．网站当前使用 .content-gate__notice 登录提示区，原字符串规则未识别，因此误报为文字过短。
+
+修复：
+已备份后修改 collector.py 和 auto_sources.json，识别当前登录提示区，并保留其他来源原有行为。
+经用户明确授权，从 Chrome 中读取仅 Colossus 域的 wordpress_logged_in_* Cookie，保存到本项目 secrets/colossus_cookies.txt。
+共保存两条登录 Cookie，未导出统计、偏好 Cookie；凭据值未输出到日志，secrets/ 和 Cookie 文本已被 .gitignore 排除。
+
+真实结果：
+EP.501：Brad Gerstner & Geoffrey Canada，80,704 字符。
+官网：https://colossus.com/episode/restoring-the-american-dream/
+入库：auto_inbox/802e1a2b5e59d882.txt 及同名 JSON。
+EP.500：Zach Reitano，80,608 字符。
+官网：https://colossus.com/episode/the-patient-revolution/
+入库：auto_inbox/993df2b96c5aebb7.txt 及同名 JSON。
+检查了文本开头和访谈结束致谢；均通过项目全文长度和英文单词数等校验，来源元数据保留官网 URL。
+正常采集入口执行两次，每次遵守原有一篇新增上限，两次均无来源错误、无 YouTube 回退、无模型调用。
+
+验证证据：
+logs/colossus_authenticated_verification.json：直接官网抓取验证。
+logs/colossus_collection_verification.json：正常采集入库结果。
+logs/colossus_regression_tests_retry.log：63 项回归测试通过；首轮一次 PowerShell 测试超时，未改变测试或超时条件，重跑通过。
+
+适用范围：
+仅本验收副本，未向 v4 复制 Cookie 或代码，未变更系统任务。
+登录 Cookie 可能过期或被撤销，届时需更新；本次成功不是永久免登录保证。
+历史验收报告中的 Colossus 失败记录保留作历史证据，当前修复状态以本文件为准。

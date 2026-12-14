@@ -1,0 +1,232 @@
+{
+  "lookback_days": 14,
+  "max_new_per_run": 1,
+  "sources": [
+    {
+      "name": "Tim Ferriss - Official Transcripts",
+      "enabled": true,
+      "feed_url": "https://tim.blog/feed/",
+      "allowed_hosts": [
+        "tim.blog"
+      ],
+      "title_any": [
+        "Transcript"
+      ],
+      "speaker_markers": [
+        "Tim Ferriss\\s*:|TIM FERRISS\\s*:"
+      ],
+      "min_chars": 7500,
+      "max_chars": 400000,
+      "min_english_words": 1100,
+      "content_selectors": [
+        "article .entry-content",
+        ".entry-content",
+        "article",
+        "main"
+      ],
+      "max_feed_bytes": 12000000
+    },
+    {
+      "name": "Lex Fridman - Official Transcripts",
+      "enabled": true,
+      "transcript_note": "采用官方 RSS 内的全文链接；已放开直读字符上限至 400,000 字符。",
+      "feed_url": "https://lexfridman.com/feed/podcast/",
+      "allowed_hosts": [
+        "lexfridman.com"
+      ],
+      "title_any": [],
+      "speaker_markers": [
+        "Lex Fridman"
+      ],
+      "min_chars": 7500,
+      "max_chars": 400000,
+      "min_english_words": 1100,
+      "content_selectors": [
+        "article .entry-content",
+        ".entry-content",
+        "article .post-content",
+        "article",
+        "main"
+      ],
+      "require_transcript_url": true,
+      "max_feed_bytes": 12000000
+    },
+    {
+      "name": "Alex Kantrowitz - Big Technology Podcast",
+      "enabled": true,
+      "feed_url": "https://www.youtube.com/feeds/videos.xml?playlist_id=PLADd6sStSis77HKfbf4KCY6SvthfxeUgn",
+      "feed_format": "youtube",
+      "subscription_url": "https://www.youtube.com/@BigTechnologyPodcast",
+      "allowed_hosts": [
+        "www.youtube.com",
+        "youtube.com",
+        "youtu.be"
+      ],
+      "title_any": [],
+      "speaker_markers": [],
+      "min_chars": 7500,
+      "max_chars": 400000,
+      "min_english_words": 1100,
+      "transcript_note": "通过官方 YouTube 播放列表 RSS 获取公开英文字幕（自动过滤短片段）；专名与数字仍需人工核查。",
+      "max_feed_bytes": 8000000
+    },
+    {
+      "name": "Invest Like the Best - Patrick O'Shaughnessy",
+      "enabled": true,
+      "feed_url": "https://feeds.megaphone.fm/CLS2859450455",
+      "subscription_url": "https://podcasts.apple.com/us/podcast/invest-like-the-best-with-patrick-oshaughnessy/id1154105909",
+      "allowed_hosts": [
+        "feeds.megaphone.fm",
+        "colossus.com",
+        "www.colossus.com",
+        "joincolossus.com",
+        "www.youtube.com",
+        "youtube.com"
+      ],
+      "title_any": [],
+      "speaker_markers": [],
+      "min_chars": 7500,
+      "max_chars": 400000,
+      "min_english_words": 1100,
+      "require_transcript_url": true,
+      "transcript_url_patterns": [
+        "colossus\\.com/episode/",
+        "joincolossus\\.com/episodes/"
+      ],
+      "cookies_file": "secrets/colossus_cookies.txt",
+      "login_wall_selectors": [
+        ".content-gate__notice"
+      ],
+      "login_wall_markers": [
+        "create a free account to read the full transcript",
+        "sign in to read the full transcript",
+        "log in to read the full transcript"
+      ],
+      "content_selectors": [
+        ".transcript",
+        "[class*='transcript']",
+        "article",
+        "main"
+      ],
+      "fallback_feed_url": "https://www.youtube.com/@ILTB_Podcast",
+      "fallback_feed_format": "youtube",
+      "transcript_note": "优先复用本地 secrets/colossus_cookies.txt 抓取官网全文；未配置或登录过期时自动回退至官方 YouTube (@ILTB_Podcast) 公开字幕。",
+      "max_feed_bytes": 15000000
+    },
+    {
+      "name": "Masters in Business - Official Transcripts",
+      "enabled": true,
+      "feed_url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/4e4cd910-40a1-4619-a5f3-ae2b0012ffff/5873a3cb-298f-40bc-b71f-ae2b0013000d/podcast.rss",
+      "subscription_url": "https://podcasts.apple.com/us/podcast/masters-in-business/id730188152",
+      "allowed_hosts": [
+        "www.omnycontent.com",
+        "omny.fm",
+        "api.omny.fm"
+      ],
+      "title_any": [],
+      "speaker_markers": [
+        "Speaker \\d+:"
+      ],
+      "min_chars": 7500,
+      "max_chars": 400000,
+      "min_english_words": 1100,
+      "require_transcript_url": true,
+      "transcript_note": "采用官方 RSS 发布的自动字幕，人物姓名与数字仍需人工核查。",
+      "max_feed_bytes": 15000000
+    },
+    {
+      "name": "Odd Lots - Official Transcripts",
+      "enabled": true,
+      "feed_url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/8a94442e-5a74-4fa2-8b8d-ae27003a8d6b/982f5071-765c-403d-969d-ae27003a8d83/podcast.rss",
+      "subscription_url": "https://podcasts.apple.com/us/podcast/odd-lots/id1056200096",
+      "allowed_hosts": [
+        "www.omnycontent.com",
+        "omny.fm",
+        "api.omny.fm"
+      ],
+      "title_any": [],
+      "speaker_markers": [
+        "Speaker \\d+:"
+      ],
+      "min_chars": 7500,
+      "max_chars": 400000,
+      "min_english_words": 1100,
+      "require_transcript_url": true,
+      "transcript_note": "采用官方 RSS 发布的自动字幕，人物姓名与数字仍需人工核查。",
+      "max_feed_bytes": 15000000
+    },
+    {
+      "name": "The Investor's Podcast",
+      "enabled": false,
+      "feed_url": "https://www.theinvestorspodcast.com/category/episodes/feed/",
+      "subscription_url": "https://podcasts.apple.com/us/podcast/the-investors-podcast-we-study-billionaires-the/id928933489",
+      "allowed_hosts": [
+        "www.theinvestorspodcast.com",
+        "theinvestorspodcast.com",
+        "www.youtube.com",
+        "youtube.com"
+      ],
+      "title_any": [],
+      "speaker_markers": [],
+      "min_chars": 7500,
+      "max_chars": 400000,
+      "min_english_words": 1100,
+      "require_transcript_url": false,
+      "cookies_file": "secrets/tip_cookies.txt",
+      "login_wall_selectors": [
+        ".restrict_transcript"
+      ],
+      "login_wall_markers": [
+        "the full transcript is only available to logged-in users"
+      ],
+      "content_selectors": [
+        ".fusion-text:has(.expand-content)"
+      ],
+      "fallback_feed_url": "https://www.youtube.com/@TheInvestorsPodcastShow",
+      "fallback_feed_format": "youtube",
+      "transcript_note": "仅手动录入：官网文字稿需登录且未配置本地 Cookie，已按用户要求停用自动抓取。可在手动录入全文时选择 TIP，保留已有文章。",
+      "max_feed_bytes": 10000000
+    },
+    {
+      "name": "The Meb Faber Show - Official Transcripts",
+      "enabled": true,
+      "feed_url": "https://www.themebfabershow.com/",
+      "subscription_url": "https://podcasts.apple.com/us/podcast/the-meb-faber-show-better-investing/id1128955736",
+      "allowed_hosts": [
+        "www.themebfabershow.com",
+        "data-1.podcastai.com"
+      ],
+      "title_any": [],
+      "speaker_markers": [
+        "\\bMeb\\b"
+      ],
+      "min_chars": 7500,
+      "max_chars": 400000,
+      "min_english_words": 1100,
+      "require_transcript_url": true,
+      "transcript_note": "采用官网公开发布的自动文字稿；不使用章节摘要代替全文。",
+      "max_feed_bytes": 15000000,
+      "feed_format": "podcastai"
+    },
+    {
+      "name": "Guy Raz - How I Built This",
+      "enabled": false,
+      "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCpgddymxIIzX914mF6BnzzQ",
+      "feed_format": "youtube",
+      "subscription_url": "https://podcasts.apple.com/us/podcast/how-i-built-this-with-guy-raz/id1150510297",
+      "allowed_hosts": [
+        "www.youtube.com",
+        "youtube.com",
+        "youtu.be"
+      ],
+      "title_any": [],
+      "speaker_markers": [],
+      "min_chars": 7500,
+      "max_chars": 400000,
+      "min_english_words": 1100,
+      "transcript_note": "仅手动录入：YouTube 字幕请求返回 IpBlocked / HTTP 429，已按用户要求停用自动抓取。可在手动录入全文时选择 How I Built This，保留已有文章。",
+      "max_feed_bytes": 8000000
+    }
+  ],
+  "proxy_url": "http://127.0.0.1:7899"
+}

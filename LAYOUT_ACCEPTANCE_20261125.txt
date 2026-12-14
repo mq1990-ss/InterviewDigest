@@ -1,0 +1,41 @@
+InterviewDigest 评估版阅读工作台验收记录
+日期：2026-11-25
+
+范围
+仅修改 InterviewDigest_review_20261123/InterviewDigest_WeChat_v5.5。
+原 v4 项目未改动；修改前备份位于 backup_layout_20261125/。
+
+已实现并验证
+左侧按订阅源筛选，显示待处理数量；中间按节目日期分组，可组合搜索、日期范围和状态筛选，每页 20 篇。
+保留选题标签，点击文章或状态打开右侧详情，可查看全文稿、选题稿、原文和复核清单。
+右侧任务日志固定保留，可切换全部任务与当前文章，并展开完整日志。
+删除先确认，移入回收站，可恢复；原文、选题和草稿文件保留。回收站文章不进入自动规划和生成队列。
+手动录入可选择订阅源，已有手动文章可在详情调整来源。
+启动器新增 -NoBrowser 参数；只允许重启路径匹配且处于空闲状态的评估版服务。
+
+验证结果
+单元与 HTTP 回归：77 项中 74 项通过，3 项失败。
+失败均为此前未完成的 YouTube 冷却机制测试：
+test_expired_cooldown_allows_a_new_attempt
+test_ip_block_stops_fallback_and_next_caption_request
+test_ytdlp_429_also_starts_cooldown
+本轮未修改该暂停中的功能，不能将整套测试称为全部通过。
+完整输出：logs/reader_regression_20261125.log。
+
+浏览器验收通过：来源与状态筛选、详情、文章日志、删除取消与确认、回收站恢复、搜索、桌面与手机布局。
+手动录入浏览器验收通过：长正文保存与页面交互。
+以上写操作使用临时数据，不删除或插入真实文章，不调用模型。
+最新版界面已通过 start_dashboard.ps1 -NoBrowser 在正常 Windows 权限下启动于 http://127.0.0.1:8876/。
+真实数据只读验收通过：首页 HTTP 200，显示 20 篇分页记录；选中 Anthropic’s Moment of Truth 文章，草稿预览、原文、完整日志共 3 个入口均返回 HTTP 200；无浏览器页面错误及横向溢出。
+
+截图
+logs/reader_live_20261125.png：真实评估版界面。
+logs/reader_desktop_acceptance.png：隔离测试桌面界面。
+logs/reader_mobile_acceptance.png：隔离测试手机界面。
+
+主要变更
+dashboard_ui.py、dashboard.css：阅读器布局与交互。
+web_dashboard.py：筛选、详情、日志、回收站、来源归类和访问校验。
+pipeline.py、daily_plan.py：排除回收站文章。
+start_dashboard.ps1、README.md：启动方式与使用说明。
+tests/：对应回归及浏览器验收脚本。

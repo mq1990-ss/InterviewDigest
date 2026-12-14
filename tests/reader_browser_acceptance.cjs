@@ -1,0 +1,43 @@
+const { chromium }=require('C:/Users/lenovo/AppData/Roaming/npm/node_modules/playwright');
+const assert=require('node:assert/strict');
+(async()=>{
+ const browser=await chromium.launch({channel:'msedge',headless:true});
+ try{
+  const page=await browser.newPage({viewport:{width:1600,height:1000}});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(process.argv[2]);
+  assert.equal(await page.locator('.article-row').count(),6);
+  await page.getByRole('link',{name:'OL Odd Lots 1',exact:true}).click();
+  assert.equal(await page.locator('.article-row').count(),1);
+  await page.getByRole('link',{name:'待确认选题 1',exact:true}).click();
+  assert.equal(await page.locator('.article-row').count(),1);
+  await page.locator('.article-row .badge').click();
+  assert.equal(await page.getByRole('button',{name:'批准选题并生成草稿',exact:true}).count(),1);
+  await page.getByRole('link',{name:'当前文章',exact:true}).click();
+  assert.ok((await page.locator('.task-sidebar .log').innerText()).includes('BROWSER_FIXTURE_LOG'));
+  const fullLog=await page.getByRole('link',{name:'展开完整日志 ↗',exact:true}).getAttribute('href');
+  assert.ok((await (await page.request.get(new URL(fullLog,process.argv[2]).href)).text()).includes('BROWSER_FIXTURE_LOG'));
+  await page.getByRole('link',{name:'删除文章',exact:true}).click();
+  await page.getByRole('link',{name:'取消',exact:true}).click();
+  assert.equal(await page.locator('.article-row').count(),1);
+  await page.getByRole('link',{name:'删除文章',exact:true}).click();
+  await page.getByRole('button',{name:'确认移入回收站',exact:true}).click();
+  assert.equal(await page.locator('.article-row').count(),0);
+  await page.goto(process.argv[2]+'?view=trash');
+  assert.equal(await page.locator('.article-row').count(),1);
+  assert.equal(await page.getByRole('button',{name:'批准选题并生成草稿',exact:true}).count(),0);
+  await page.getByRole('button',{name:'恢复文章',exact:true}).click();
+  await page.goto(process.argv[2]);
+  assert.equal(await page.locator('.article-row').count(),6);
+  await page.getByRole('searchbox').fill('Timeless');
+  await page.getByRole('button',{name:'筛选',exact:true}).click();
+  assert.equal(await page.locator('.article-row').count(),1);
+  await page.goto(process.argv[2]);
+  await page.screenshot({path:'logs/reader_desktop_acceptance.png',fullPage:true});
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await page.setViewportSize({width:390,height:844});
+  await page.screenshot({path:'logs/reader_mobile_acceptance.png',fullPage:true});
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'No horizontal page overflow on mobile');
+  assert.deepEqual(errors,[]);
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});
